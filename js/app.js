@@ -194,24 +194,28 @@ function spinWord() {
   const title = document.querySelector('#view-research .js-word');
   const chips = document.querySelectorAll('#view-research .js-category');
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const count = reduce ? 1 : 32;
+
+  const FACES = 12, STEP = 360 / FACES, FINAL = 6, RADIUS = 2.43; // RADIUS dalam em
+  const base = 'translateZ(-' + RADIUS + 'em) rotateX(';
 
   session.spinning = true;
   strip.replaceChildren();
-  for (let k = 0; k < count - 1; k++) {
-    strip.appendChild(el('div', 'reel-item', pool[Math.floor(Math.random() * pool.length)].word));
+  for (let k = 0; k < FACES; k++) {
+    const text = k === FINAL ? session.word : pool[Math.floor(Math.random() * pool.length)].word;
+    const item = el('div', 'reel-item', text);
+    item.style.transform = 'rotateX(' + (-k * STEP) + 'deg) translateZ(' + RADIUS + 'em)';
+    strip.appendChild(item);
   }
-  strip.appendChild(el('div', 'reel-item', session.word));
 
   title.classList.add('hidden');
   reel.classList.remove('hidden');
   chips.forEach(n => { n.textContent = 'Mengacak kata...'; });
   strip.style.transition = 'none';
-  strip.style.transform = 'translateY(0)';
+  strip.style.transform = base + '0deg)';
   void strip.offsetHeight;
-  const itemH = strip.firstChild.getBoundingClientRect().height;
-  strip.style.transition = reduce ? 'none' : 'transform 2.8s cubic-bezier(.12,.7,.1,1)';
-  strip.style.transform = 'translateY(-' + ((count - 1) * itemH) + 'px)';
+  const turns = reduce ? 0 : 3; // jumlah putaran penuh
+  strip.style.transition = reduce ? 'none' : 'transform 3s cubic-bezier(.15,.6,.1,1)';
+  strip.style.transform = base + (turns * 360 + FINAL * STEP) + 'deg)';
   renderResearch(researchTimer.remaining);
 
   spinHandle = setTimeout(function () {
@@ -223,7 +227,7 @@ function spinWord() {
     title.classList.add('landed');
     setTimeout(() => title.classList.remove('landed'), 800);
     renderResearch(researchTimer.remaining);
-  }, reduce ? 50 : 2900);
+  }, reduce ? 50 : 3100);
 }
   function startPractice() {
       function goPractice() { // dari menu: buka halaman latihan (kata acak + riset)
