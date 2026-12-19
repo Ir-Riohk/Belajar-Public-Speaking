@@ -226,3 +226,25 @@ details{margin-top:6px;color:var(--muted)}summary{cursor:pointer;border-radius:6
 .menu-wrap{display:flex;align-items:center}
 #btn-theme,.menu-toggle{height:38px;box-sizing:border-box}
 #btn-theme{display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+
+/* Slogan: lebih lebar, baris seimbang */
+.slogan{
+  max-width:640px;
+  text-align:center;
+  text-wrap:balance;
+}
+
+/* Tombol beranda: sama lebar, sejajar, di tengah (laptop saja) */
+@media(min-width:641px){
+  .hero-actions{
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    gap:20px;
+  }
+  .hero-actions .btn{
+    flex:0 0 210px;
+    width:210px;
+    padding:14px 20px;
+  }
+}
