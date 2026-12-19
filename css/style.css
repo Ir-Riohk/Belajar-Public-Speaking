@@ -1,4 +1,3 @@
-/* BICARA — tema cerah: putih + biru muda, aksen kuning lembut */
 :root{
   --blue:#3984F6; --blue-hover:#2B6FDB; --blue-text:#2358B3;
   --white:#FFFFFF; --bg:#CFE2F9; --yellow:#FFD76A; --yellow-soft:#FFF4CF;
@@ -10,7 +9,7 @@
   --toast-bg:#17345C; --toast-text:#FFFFFF; --on-yellow:#17345C; --soft-blue:#CFE3FB;
   color-scheme:light;
 }
-/* Mode gelap: hanya menimpa variabel warna */
+
 :root[data-theme="dark"]{
   --bg:#0D1A2D; --white:#152741; --navy:#E6EFFC; --muted:#A3B6D2; --line:#2B4468; --track:#20385A;
   --blue-text:#8DBBFF; --blue-hover:#5A9AF8; --yellow-soft:#3B3417;
