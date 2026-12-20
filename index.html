@@ -34,26 +34,33 @@
 
   <!-- BERANDA -->
   <section id="view-home" class="view">
-    <div class="brandbox">
-      
-      <span class="credit"></span>
-    </div>
     <div class="hero">
       <p class="eyebrow">Latihan Public Speaking</p>
       <h1>BERANI BICARA</h1>
       <p class="slogan">Belajar ngomong. Biar pas bicara di depan orang nggak malu&#8209;maluin.</p>
     </div>
     <div class="hero-actions">
-      <button class="btn big" id="btn-start">Public Speaking</button>
-      <button class="btn big" id="btn-story">Story Builder</button>
+      <button class="btn big primary" id="btn-start">Public Speaking</button>
+      <button class="btn big primary" id="btn-story">Story Builder</button>
     </div>
     <div class="grid2">
-      <div class="card stat"><span class="muted">Latihan Diselesaikan</span><strong id="stat-count">0</strong></div>
-      <div class="card stat"><span class="muted">Total waktu berbicara</span><strong id="stat-time">0 dtk</strong></div>
+      <div class="card stat">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V30M20 40V22M30 40V12M40 40V26"/></svg>
+        <div class="stat-body"><span class="muted">Latihan Diselesaikan</span><strong id="stat-count">0</strong></div>
+      </div>
+      <div class="card stat">
+        <svg class="stat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l7 4"/></svg>
+        <div class="stat-body"><span class="muted">Total waktu berbicara</span><strong id="stat-time">0 dtk</strong></div>
+      </div>
     </div>
-    <div class="card">
-      <div class="card-head"><h2>Riwayat terbaru</h2><button class="link" id="btn-all-history">Lihat semua</button></div>
-      <div id="recent-list"></div>
+    <div class="card hist-card">
+      <div class="hist-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 40H12a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v10"/><path d="M16 17h12M16 24h7"/><circle cx="34" cy="34" r="8"/><path d="M34 30v4l3 2"/></svg>
+      </div>
+      <div class="hist-main">
+        <div class="card-head"><h2>Riwayat terbaru</h2><button class="link" id="btn-all-history">Lihat semua<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div id="recent-list"></div>
+      </div>
     </div>
   </section>
 
@@ -64,7 +71,7 @@
       <span class="chip js-category"></span>
       <div class="reel hidden" id="reel"><div class="reel-strip" id="reel-strip"></div></div>
       <h2 class="word js-word"></h2>
-      <button class="btn ghost" id="btn-shuffle">Acak Kata</button>
+      <button class="btn primary" id="btn-shuffle">Acak Kata</button>
     </div>
     <div class="card center">
       <p class="riset-label" id="r-label">RISET DULU SONO</p>
@@ -77,19 +84,19 @@
         <button class="btn ghost" id="r-reset">Reset</button>
       </div>
     </div>
-    
-      <div class="card center ready-card"><button class="btn primary big" id="btn-ready">Saya Siap Berbicara</button></div>
-      <div class="card center tease hidden" id="tease-box">
-    <p class="muted small">GELO KAGA RISET DULU, dah PINTER yee.</p>
-    <div class="row">
-      <button class="btn danger" id="btn-tease">Tetap lanjut</button>
-      <button class="btn" id="btn-back-research">Balik riset</button>
+
+    <div class="card center ready-card"><button class="btn primary big" id="btn-ready">Saya Siap Berbicara</button></div>
+    <div class="card center tease hidden" id="tease-box">
+      <p class="muted small">GELO KAGA RISET DULU, dah PINTER yee.</p>
+      <div class="row">
+        <button class="btn danger" id="btn-tease">Tetap lanjut</button>
+        <button class="btn" id="btn-back-research">Balik riset</button>
+      </div>
     </div>
-  </div>
-  <div class="card">
-  <h3>Catatan riset</h3>
-  <textarea id="r-notes" rows="9" placeholder="Tulis definisi, poin penting, dan contoh nyata di sini..."></textarea>
-</div>
+    <div class="card">
+      <h3>Catatan riset</h3>
+      <textarea id="r-notes" rows="9" placeholder="Tulis definisi, poin penting, dan contoh nyata di sini..."></textarea>
+    </div>
   </section>
 
   <!-- BERBICARA -->
@@ -152,9 +159,9 @@
       <p class="eyebrow">Story Builder · 90 detik</p>
       <h2 class="sb-title">Rangkai tiga kata menjadi satu cerita</h2>
       <ul class="sb-words" id="sb-words" aria-label="Tiga kata untuk ceritamu"></ul>
-      <button type="button" class="btn ghost" id="sb-change">Ganti Kombinasi Kata</button>
+      <button type="button" class="btn primary" id="sb-change">Ganti Kombinasi Kata</button>
     </div>
-    
+
     <div class="card center">
       <div class="sb-clock" id="sb-clock" role="timer" aria-label="Sisa waktu cerita">01:30</div>
       <div class="sb-progress"><div class="sb-bar" id="sb-bar"></div></div>
