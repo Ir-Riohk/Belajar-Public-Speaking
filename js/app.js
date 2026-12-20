@@ -214,7 +214,7 @@ function spinWord() {
   strip.style.transform = base + '0deg)';
   void strip.offsetHeight;
   const turns = reduce ? 0 : 2; // jumlah putaran penuh
- strip.style.transition = reduce ? 'none' : 'transform 5s cubic-bezier(.3,.5,.2,1)';
+ strip.style.transition = reduce ? 'none' : 'transform 4s cubic-bezier(.25,.1,.25,1)';
   strip.style.transform = base + (turns * 360 + FINAL * STEP) + 'deg)';
   renderResearch(researchTimer.remaining);
 
@@ -227,7 +227,7 @@ function spinWord() {
     title.classList.add('landed');
     setTimeout(() => title.classList.remove('landed'), 800);
     renderResearch(researchTimer.remaining);
-  }, reduce ? 50 : 5100);
+  }, reduce ? 50 : 4100);
 }
   function startPractice() {
       function goPractice() { // dari menu: buka halaman latihan (kata acak + riset)
