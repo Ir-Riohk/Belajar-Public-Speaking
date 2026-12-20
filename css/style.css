@@ -232,3 +232,15 @@ details{margin-top:6px;color:var(--muted)}summary{cursor:pointer;border-radius:6
   .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .hero-actions .btn{width:100%;padding:14px 8px;font-size:.95rem}
 }
+@media(max-width:640px){
+  .hero .eyebrow{
+    white-space:nowrap;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    gap:8px;
+  }
+  .hero .eyebrow::before,
+  .hero .eyebrow::after{
+    width:18px;
+  }
+}
